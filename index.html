@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI me — digitální syntéza sebe sama</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">◐</span>
+      <div>
+        <h1>AI me</h1>
+        <p class="tagline">Digitální syntéza sebe sama — sběr dat</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" role="tab" data-tab="prehled" aria-selected="true">Přehled</button>
+      <button class="tab" role="tab" data-tab="udaje" aria-selected="false">Základní údaje</button>
+      <button class="tab" role="tab" data-tab="chat" aria-selected="false">Chat</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- PŘEHLED -->
+    <section id="tab-prehled" class="panel" role="tabpanel">
+      <div class="summary">
+        <div>
+          <h2>Co o tobě potřebujeme vědět</h2>
+          <p class="muted">Deset oblastí z <code>DATA.md</code>. Odškrtávej, co už máš hotové.</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-label"><span id="progress-text">0 %</span> hotovo</div>
+          <div class="progress"><div id="progress-bar" class="progress-fill"></div></div>
+        </div>
+      </div>
+      <div id="areas" class="grid"></div>
+    </section>
+
+    <!-- ZÁKLADNÍ ÚDAJE -->
+    <section id="tab-udaje" class="panel" role="tabpanel" hidden>
+      <h2>Základní údaje</h2>
+      <p class="muted">Ukládá se jen do tohoto prohlížeče (localStorage). Nic se neodesílá.</p>
+      <form id="profile-form" class="form" autocomplete="off">
+        <label>Jméno <input name="name" type="text" placeholder="Jan Novák" /></label>
+        <label>Přezdívka / jak ti říkají <input name="nickname" type="text" placeholder="Honza" /></label>
+        <label>Rok narození <input name="birthYear" type="number" min="1900" max="2100" placeholder="1995" /></label>
+        <label>Bydliště (město) <input name="city" type="text" placeholder="Brno" /></label>
+        <label>Povolání <input name="occupation" type="text" placeholder="Programátor" /></label>
+        <label>Jazyky <input name="languages" type="text" placeholder="čeština, angličtina" /></label>
+        <label>Jak oslovuješ ostatní
+          <select name="address">
+            <option value="">— vyber —</option>
+            <option value="tykání">Tykám skoro všem</option>
+            <option value="vykání">Spíš vykám</option>
+            <option value="podle situace">Podle situace</option>
+          </select>
+        </label>
+        <label class="full">Zájmy <input name="interests" type="text" placeholder="lezení, sci-fi, vaření" /></label>
+        <label class="full">Pár vět o sobě <textarea name="about" rows="4" placeholder="Jak by tě popsal tvůj nejlepší kamarád?"></textarea></label>
+        <div class="form-actions full">
+          <button type="submit" class="btn primary">Uložit</button>
+          <span id="profile-status" class="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <div class="danger-zone">
+        <h3>Moje data</h3>
+        <div class="row">
+          <button id="export-btn" class="btn">Stáhnout export (JSON)</button>
+          <button id="clear-btn" class="btn danger">Smazat všechna data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="tab-chat" class="panel" role="tabpanel" hidden>
+      <div class="chat-head">
+        <div>
+          <h2>Chat</h2>
+          <p class="muted" id="chat-hint"></p>
+        </div>
+        <div class="mode-switch" role="radiogroup" aria-label="Režim chatu">
+          <label><input type="radio" name="mode" value="collect" checked /> Sběr stylu</label>
+          <label><input type="radio" name="mode" value="test" /> Test dvojčete (mock)</label>
+        </div>
+      </div>
+      <div class="chat-stats" id="chat-stats"></div>
+      <div id="chat-log" class="chat-log" aria-live="polite"></div>
+      <form id="chat-form" class="chat-form">
+        <textarea id="chat-input" rows="2" placeholder="Napiš odpověď tak, jak bys psal/a kamarádovi… (Enter = odeslat, Shift+Enter = nový řádek)"></textarea>
+        <div class="chat-actions">
+          <button type="submit" class="btn primary">Odeslat</button>
+          <button type="button" id="next-prompt" class="btn">Jiná otázka</button>
+          <button type="button" id="clear-chat" class="btn ghost">Vymazat chat</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer muted">
+    Základ projektu — bez AI a bez síťových volání. Data zůstávají v tomto prohlížeči.
+  </footer>
+
+  <!-- Pořadí je důležité: config → data → služby → pipeline → aplikace -->
+  <script src="src/config.js"></script>
+  <script src="src/data/areas.js"></script>
+  <script src="src/services/storage.js"></script>
+  <script src="src/services/llm.js"></script>
+  <script src="src/services/voice.js"></script>
+  <script src="src/services/image.js"></script>
+  <script src="src/services/video.js"></script>
+  <script src="src/pipeline/profile.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

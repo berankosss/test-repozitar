@@ -1,0 +1,12 @@
+# Tajné údaje
+.env
+*.env
+!.env.example
+
+# Exporty dat uživatele (obsahují osobní údaje)
+ai-me-export-*.json
+
+# Systémové soubory
+.DS_Store
+Thumbs.db
+node_modules/
